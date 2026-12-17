@@ -46,7 +46,7 @@ jobs:
         uses: codecov/codecov-action@v4
         with:
           token: ${{ env.CODECOV_TOKEN }}
-          slug: nanamitm/timestation
+          slug: nanaka5437/timestation
 
       - name: Deploy on Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
