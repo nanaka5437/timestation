@@ -21,6 +21,8 @@
   <img src="https://img.shields.io/badge/WebAssembly-654FF0.svg?style=for-the-badge&logo=WebAssembly&logoColor=white" alt="WebAssembly">
 </h1>
 
+This fork is published at **https://nanaka5437.github.io/timestation/**.
+
 ## Overview
 
 **Time Station Emulator** turns almost any phone or tablet into a low-frequency

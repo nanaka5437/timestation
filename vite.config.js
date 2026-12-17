@@ -6,6 +6,8 @@ import { VitePWA } from "vite-plugin-pwa";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 
 export default defineConfig({
+  // Set VITE_BASE (e.g. "/timestation/") when the site is served from a subpath.
+  base: process.env.VITE_BASE || "/",
   build: {
     minify: "terser",
     rollupOptions: {

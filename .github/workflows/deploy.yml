@@ -11,7 +11,11 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
-      deployments: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout
@@ -35,6 +39,8 @@ jobs:
 
       - name: Build
         run: npm run build # Also builds WebAssembly modules.
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
 
       - name: Run Tests
         run: npm run test
@@ -48,10 +54,14 @@ jobs:
           token: ${{ env.CODECOV_TOKEN }}
           slug: nanaka5437/timestation
 
-      - name: Deploy on Cloudflare Pages
-        uses: cloudflare/wrangler-action@v4
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
-          command: pages deploy dist --project-name=timestation
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

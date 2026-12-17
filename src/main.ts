@@ -27,7 +27,10 @@ type MainState = "loading" | "normal" | "error";
 
 function registerServiceWorker() {
   navigator.serviceWorker
-    .register("/sw.js", { scope: "/", type: "module" })
+    .register(`${import.meta.env.BASE_URL}sw.js`, {
+      scope: import.meta.env.BASE_URL,
+      type: "module",
+    })
     .then((registration) => {
       if (registration.installing) {
         registration.installing.addEventListener("statechange", () => {
